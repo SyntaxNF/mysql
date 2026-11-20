@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/alter-event.html
+# https://dev.mysql.com/doc/refman/9.7/en/alter-event.html
 
 # CASE OPTIONS
 ALTER [ DEFINER = user ] EVENT name

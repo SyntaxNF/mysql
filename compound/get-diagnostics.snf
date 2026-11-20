@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/get-diagnostics.html
+# https://dev.mysql.com/doc/refman/9.7/en/get-diagnostics.html
 
 GET [ { CURRENT | STACKED } ] DIAGNOSTICS
     { statement_information | condition_information }

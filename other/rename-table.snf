@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/rename-table.html
+# https://dev.mysql.com/doc/refman/9.7/en/rename-table.html
 
 RENAME TABLE table_rename_action [, ...]
 

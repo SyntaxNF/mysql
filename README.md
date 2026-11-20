@@ -1,10 +1,10 @@
 # MySQL SNF
 
-本仓库维护 MySQL 8.4 LTS 的 SNF（Syntax Normal Form）模板，用于阅读 SQL 语法，并为语法编辑器和 SQL 生成器提供结构化输入。
+本仓库维护 MySQL 9.7 LTS 的 SNF（Syntax Normal Form）模板，用于阅读 SQL 语法，并为语法编辑器和 SQL 生成器提供结构化输入。
 
 ## 版本基线
 
-以 [MySQL 8.4 Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html) 为基线。每个 `.snf` 文件首行链接到对应的官方语法页。
+以 MySQL 9.7 Reference Manual 为基线。每个 `.snf` 文件首行链接到对应的官方语法页。兼容 8.4 LTS 的消费者使用同一套模板，并依据连接版本选择适用的 CASE 和子句。[MySQL 9.7 SQL Statements](https://dev.mysql.com/doc/refman/9.7/en/sql-statements.html)
 
 覆盖范围以仓库中的模板为准，文件存在不代表已覆盖对应语句的全部语法。
 

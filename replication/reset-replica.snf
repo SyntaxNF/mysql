@@ -1,3 +1,3 @@
-# https://dev.mysql.com/doc/refman/8.4/en/reset-replica.html
+# https://dev.mysql.com/doc/refman/9.7/en/reset-replica.html
 
 RESET REPLICA [ ALL ] [ FOR CHANNEL 'channel' ]

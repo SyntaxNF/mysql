@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/alter-database.html
+# https://dev.mysql.com/doc/refman/9.7/en/alter-database.html
 
 # CASE OPTIONS
 ALTER { DATABASE | SCHEMA } [ name ]

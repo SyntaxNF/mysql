@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/alter-logfile-group.html
+# https://dev.mysql.com/doc/refman/9.7/en/alter-logfile-group.html
 
 # CASE ADD_UNDOFILE
 ALTER LOGFILE GROUP name

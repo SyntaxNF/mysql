@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/declare-condition.html
+# https://dev.mysql.com/doc/refman/9.7/en/declare-condition.html
 
 DECLARE condition
     CONDITION FOR condition_value

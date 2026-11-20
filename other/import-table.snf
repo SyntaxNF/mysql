@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/import-table.html
+# https://dev.mysql.com/doc/refman/9.7/en/import-table.html
 
 IMPORT TABLE FROM sdi_file_value [, ...]
 

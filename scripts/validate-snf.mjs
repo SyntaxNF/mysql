@@ -14,7 +14,7 @@ export function visit(node, fn) { fn(node); node.children?.forEach(child => visi
 export function inspect(file) {
     const errors = [];
     const text = source(file);
-    if (!/^# https:\/\/dev\.mysql\.com\/doc\/refman\/8\.4\/en\/[a-z0-9-]+\.html\n/.test(text)) errors.push('missing official 8.4 source URL');
+    if (!/^# https:\/\/dev\.mysql\.com\/doc\/refman\/9\.7\/en\/[a-z0-9-]+\.html\n/.test(text)) errors.push('missing official 9.7 source URL');
     if (/[ \t]+$/m.test(text) || !text.endsWith('\n')) errors.push('whitespace/newline error');
     let doc;
     try { doc = new SNFDocumentParser().parse(text); } catch (error) { return [...errors, error.message]; }

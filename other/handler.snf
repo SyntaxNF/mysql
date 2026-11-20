@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/handler.html
+# https://dev.mysql.com/doc/refman/9.7/en/handler.html
 
 # CASE OPEN
 HANDLER table OPEN [ [ AS ] table_alias ]

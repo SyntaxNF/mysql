@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/loop.html
+# https://dev.mysql.com/doc/refman/9.7/en/loop.html
 
 [ begin_label : ]
 LOOP

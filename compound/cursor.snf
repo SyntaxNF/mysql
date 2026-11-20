@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/cursors.html
+# https://dev.mysql.com/doc/refman/9.7/en/cursors.html
 
 # CASE OPEN
 OPEN cursor

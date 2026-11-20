@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/flush.html
+# https://dev.mysql.com/doc/refman/9.7/en/flush.html
 
 # CASE OPTIONS
 FLUSH [ { NO_WRITE_TO_BINLOG | LOCAL } ] flush_option [, ...]

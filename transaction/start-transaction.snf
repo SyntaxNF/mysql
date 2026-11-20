@@ -1,4 +1,4 @@
-# https://dev.mysql.com/doc/refman/8.4/en/commit.html
+# https://dev.mysql.com/doc/refman/9.7/en/commit.html
 
 START TRANSACTION
     [ { WITH CONSISTENT SNAPSHOT [ , { READ WRITE | READ ONLY } ] | READ WRITE | READ ONLY } ]
