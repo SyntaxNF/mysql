@@ -1,10 +1,18 @@
 # https://dev.mysql.com/doc/refman/9.7/en/begin-end.html
+# If the ending label is supplied, bind both occurrences to the same label.
 
-[ begin_label : ]
+# CASE UNLABELED
+block_statement
+
+# CASE LABELED
+label :
+block_statement
+[ label ]
+
+# WHERE block_statement
 BEGIN
     [ stored_program_statement [; ...] ; ]
 END
-[ end_label ]
 
 # STATEMENT stored_program_statement
 SQL

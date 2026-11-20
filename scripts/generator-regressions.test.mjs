@@ -279,14 +279,28 @@ test('SET can mix system, user and local assignments with explicit DEFAULT', () 
     assert.equal(f.render(loop, { values: { variable_assignment: ({ index }) => ['LOCAL sql_mode = DEFAULT', '@u = 1', 'l = 2'][index] }, count: () => 3 }), 'LOCAL sql_mode = DEFAULT, @u = 1, l = 2');
 });
 
-test('SHOW/EXPLAIN expose actual additional syntax without new statement-binding classes', () => {
+test('SHOW exposes database, column and relay-log options', () => {
     const show = fixture('other/show.snf');
     assert.equal(show.render(show.block('# CASE CREATE_DATABASE'), { values: { database: 'd' }, include: () => true }), 'SHOW CREATE DATABASE IF NOT EXISTS d');
     assert.match(show.render(show.block('# CASE COLUMNS'), { include: node => /^\s*(EXTENDED|FULL)/.test(node.content) }), /^SHOW EXTENDED FULL COLUMNS FROM/);
     assert.match(show.render(show.block('# CASE RELAYLOG_EVENTS'), { include: node => node.content.includes('FOR CHANNEL') }), /FOR CHANNEL 'channel'$/);
+});
+
+test('EXPLAIN only combines INTO with an explicit JSON format', () => {
     const explain = fixture('other/explain.snf');
-    const rendered = explain.render(explain.block('# CASE QUERY'), { values: { explainable_statement: 'SELECT 1' }, include: () => true, choose: choices => Math.max(0, choices.findIndex(node => node.content.trim() === 'JSON')) });
-    assert.equal(rendered, 'EXPLAIN FORMAT = JSON INTO @user_variable FOR SCHEMA database SELECT 1');
+    const query = explain.block('# CASE QUERY');
+    for (const format of ['TRADITIONAL', 'JSON', 'TREE']) {
+        const formatClause = format === 'JSON' ? 'JSON INTO @user_variable' : format;
+        const rendered = explain.render(query, {
+            values: { database: 'db', explainable_statement: 'SELECT 1' },
+            include: () => true,
+            choose: choices => Math.max(0, choices.findIndex(node => node.content.trim().startsWith(format))),
+        });
+        assert.equal(rendered, `EXPLAIN FORMAT = ${formatClause} FOR SCHEMA db SELECT 1`);
+    }
+    const analyzeInto = explain.block('# CASE ANALYZE_JSON_INTO');
+    assert.equal(explain.render(analyzeInto, { values: { user_variable: 'plan', select_statement: 'SELECT 1' } }),
+        'EXPLAIN ANALYZE FORMAT = JSON INTO @plan SELECT 1');
 });
 
 test('system-variable prefixes stay attached within complete alternatives', () => {

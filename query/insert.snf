@@ -8,6 +8,13 @@ INSERT [ { LOW_PRIORITY | DELAYED | HIGH_PRIORITY } ] [ IGNORE ]
     [ AS row_alias [ ( col_alias [, ...] ) ] ]
     [ ON DUPLICATE KEY UPDATE column_assignment [, ...] ]
 
+# CASE VALUES_ROW
+INSERT [ { LOW_PRIORITY | HIGH_PRIORITY } ] [ IGNORE ]
+    [ INTO ] table [ PARTITION ( partition [, ...] ) ]
+    [ ( colname [, ...] ) ]
+    VALUES row_constructor_expression [, ...]
+    [ ON DUPLICATE KEY UPDATE column_assignment [, ...] ]
+
 # CASE SET
 INSERT [ { LOW_PRIORITY | DELAYED | HIGH_PRIORITY } ] [ IGNORE ]
     [ INTO ] table [ PARTITION ( partition [, ...] ) ]
@@ -24,6 +31,9 @@ INSERT [ { LOW_PRIORITY | HIGH_PRIORITY } ] [ IGNORE ]
 
 # WHERE row_expression
 ( { value_expression | DEFAULT } [, ...] )
+
+# WHERE row_constructor_expression
+ROW ( { value_expression | DEFAULT } [, ...] )
 
 # WHERE column_assignment
 colname = { DEFAULT | value_expression | [ row_alias . ] colname | [ table . ] colname | [ row_alias . ] col_alias }

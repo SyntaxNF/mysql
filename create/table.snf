@@ -28,7 +28,13 @@ colname column_definition
 )
 index_options
 
-{ FULLTEXT | SPATIAL } [ { INDEX | KEY } ] [ index ] (
+FULLTEXT [ { INDEX | KEY } ] [ index ] (
+    index_column_expression [, ...]
+)
+[ WITH PARSER parser ]
+index_options
+
+SPATIAL [ { INDEX | KEY } ] [ index ] (
     index_column_expression [, ...]
 )
 index_options
@@ -69,8 +75,9 @@ type
 [ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]
 [ SECONDARY_ENGINE_ATTRIBUTE [=] 'secondary_engine_attribute' ]
 [ STORAGE { DISK | MEMORY } ]
-[ column_reference_definition ]
+[ MASKING POLICY masking_policy ]
 [ check_constraint_definition ]
+[ column_reference_definition ]
 
 type
 [ COLLATE collate ]
@@ -81,8 +88,8 @@ type
 [ UNIQUE [ KEY ] ]
 [ [ PRIMARY ] KEY ]
 [ COMMENT 'comment' ]
-[ column_reference_definition ]
 [ check_constraint_definition ]
+[ column_reference_definition ]
 
 # WHERE index_column_expression
 { colname [ ( length ) ] | ( col_expression ) } [ { ASC | DESC } ]
@@ -93,10 +100,14 @@ type
     [ [ NOT ] ENFORCED ]
 
 # WHERE reference_definition
-REFERENCES table ( colname [, ...] )
+REFERENCES reference_target
     [ { MATCH FULL | MATCH PARTIAL | MATCH SIMPLE } ]
     [ ON DELETE on_delete_action ]
     [ ON UPDATE on_update_action ]
+
+# ONEOFIS reference_target
+table ( colname [, ...] )
+table
 
 # WHERE column_reference_definition
 REFERENCES table [ ( colname [, ...] ) ]
@@ -109,7 +120,6 @@ REFERENCES table [ ( colname [, ...] ) ]
 
 # WHERE index_options
 [ KEY_BLOCK_SIZE [=] value ]
-[ WITH PARSER parser ]
 [ COMMENT 'comment' ]
 [ { VISIBLE | INVISIBLE } ]
 [ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]

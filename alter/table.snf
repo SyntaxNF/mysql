@@ -138,37 +138,27 @@ UNION [=] ( table [, ...] )
 
 ADD [ COLUMN ] colname
     column_definition
+    [ column_reference_definition ]
     [ { FIRST | AFTER colname } ]
 
 ADD [ COLUMN ] (
-    { colname column_definition } [, ...]
+    table_element_definition [, ...]
 )
 
-ADD { INDEX | KEY } [ index ]
-    [ USING { BTREE | HASH } ]
-    ( index_column_expression [, ...] )
-    index_options
+ADD { INDEX | KEY } [ index ] index_definition
 
-ADD { FULLTEXT | SPATIAL } [ { INDEX | KEY } ] [ index ]
-    ( index_column_expression [, ...] )
-    index_options
+ADD FULLTEXT [ { INDEX | KEY } ] [ index ] fulltext_index_definition
+
+ADD SPATIAL [ { INDEX | KEY } ] [ index ] spatial_index_definition
 
 ADD [ CONSTRAINT [ constraint ] ]
-    PRIMARY KEY
-    [ USING { BTREE | HASH } ]
-    ( index_column_expression [, ...] )
-    index_options
+    PRIMARY KEY index_definition
 
 ADD [ CONSTRAINT [ constraint ] ]
-    UNIQUE [ { INDEX | KEY } ] [ index ]
-    [ USING { BTREE | HASH } ]
-    ( index_column_expression [, ...] )
-    index_options
+    UNIQUE [ { INDEX | KEY } ] [ index ] index_definition
 
 ADD [ CONSTRAINT [ constraint ] ]
-    FOREIGN KEY [ index ]
-    ( colname [, ...] )
-    reference_definition
+    FOREIGN KEY [ index ] foreign_key_definition
 
 ADD [ CONSTRAINT [ constraint ] ]
     CHECK ( boolean_expression )
@@ -183,6 +173,12 @@ ALGORITHM [=] { DEFAULT | INSTANT | INPLACE | COPY }
 
 ALTER [ COLUMN ] colname
     { SET DEFAULT { value | ( value_expression ) } | SET { VISIBLE | INVISIBLE } | DROP DEFAULT }
+
+ALTER [ COLUMN ] colname
+    SET MASKING POLICY masking_policy
+
+ALTER [ COLUMN ] colname
+    DROP MASKING POLICY
 
 ALTER INDEX index
     { VISIBLE | INVISIBLE }
@@ -227,6 +223,43 @@ ORDER BY colname [, ...]
 
 { WITHOUT | WITH } VALIDATION
 
+# PARTOFIS table_element_definition
+colname column_definition [ column_reference_definition ]
+
+{ INDEX | KEY } [ index ] index_definition
+
+FULLTEXT [ { INDEX | KEY } ] [ index ] fulltext_index_definition
+
+SPATIAL [ { INDEX | KEY } ] [ index ] spatial_index_definition
+
+[ CONSTRAINT [ constraint ] ]
+PRIMARY KEY index_definition
+
+[ CONSTRAINT [ constraint ] ]
+UNIQUE [ { INDEX | KEY } ] [ index ] index_definition
+
+[ CONSTRAINT [ constraint ] ]
+FOREIGN KEY [ index ] foreign_key_definition
+
+check_constraint_definition
+
+# WHERE index_definition
+[ USING { BTREE | HASH } ] ( index_column_expression [, ...] )
+index_options
+
+# WHERE fulltext_index_definition
+( index_column_expression [, ...] )
+[ WITH PARSER parser ]
+index_options
+
+# WHERE spatial_index_definition
+( index_column_expression [, ...] )
+index_options
+
+# WHERE foreign_key_definition
+( colname [, ...] )
+reference_definition
+
 # PARTOFIS column_definition
 type
 [ { NOT NULL | NULL } ]
@@ -243,6 +276,7 @@ type
 [ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]
 [ SECONDARY_ENGINE_ATTRIBUTE [=] 'secondary_engine_attribute' ]
 [ STORAGE { DISK | MEMORY } ]
+[ MASKING POLICY masking_policy ]
 [ check_constraint_definition ]
 
 type
@@ -260,7 +294,17 @@ type
 { colname [ ( length ) ] | ( col_expression ) } [ { ASC | DESC } ]
 
 # WHERE reference_definition
-REFERENCES table ( colname [, ...] )
+REFERENCES reference_target
+    [ { MATCH FULL | MATCH PARTIAL | MATCH SIMPLE } ]
+    [ ON DELETE on_delete_action ]
+    [ ON UPDATE on_update_action ]
+
+# ONEOFIS reference_target
+table ( colname [, ...] )
+table
+
+# WHERE column_reference_definition
+REFERENCES table [ ( colname [, ...] ) ]
     [ { MATCH FULL | MATCH PARTIAL | MATCH SIMPLE } ]
     [ ON DELETE on_delete_action ]
     [ ON UPDATE on_update_action ]
@@ -275,7 +319,6 @@ REFERENCES table ( colname [, ...] )
 
 # WHERE index_options
 [ KEY_BLOCK_SIZE [=] value ]
-[ WITH PARSER parser ]
 [ COMMENT 'comment' ]
 [ { VISIBLE | INVISIBLE } ]
 [ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]

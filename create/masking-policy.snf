@@ -1,0 +1,11 @@
+# https://dev.mysql.com/doc/refman/9.7/en/create-masking-policy.html
+
+CREATE MASKING POLICY [ IF NOT EXISTS ] name ( argname )
+    CASE WHEN policy_gatekeeper_expression
+        THEN value_expression
+        ELSE value_expression
+    END
+
+# ONEOFIS policy_gatekeeper_expression
+CURRENT_ROLE_IN ( 'role' [, ...] )
+CURRENT_USER_IN ( 'user' [, ...] )

@@ -73,13 +73,17 @@ window AS ( window_expression )
 # PARTOFIS frame_clause
 { ROWS | RANGE } frame_start
 
-{ ROWS | RANGE } BETWEEN frame_start AND frame_end
+{ ROWS | RANGE } BETWEEN frame_bounds
 
 # ONEOFIS frame_start
 UNBOUNDED PRECEDING
 value_expression PRECEDING
 CURRENT ROW
-value_expression FOLLOWING
+
+# ONEOFIS frame_bounds
+{ UNBOUNDED PRECEDING | value_expression PRECEDING } AND frame_end
+CURRENT ROW AND { CURRENT ROW | value_expression FOLLOWING | UNBOUNDED FOLLOWING }
+value_expression FOLLOWING AND { value_expression FOLLOWING | UNBOUNDED FOLLOWING }
 
 # ONEOFIS frame_end
 value_expression PRECEDING

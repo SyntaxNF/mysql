@@ -2,15 +2,19 @@
 
 # CASE QUERY
 { EXPLAIN | DESCRIBE | DESC }
-    [ FORMAT = { TRADITIONAL | JSON | TREE } ]
-    [ INTO @user_variable ]
+    [ FORMAT = { TRADITIONAL | JSON [ INTO @user_variable ] | TREE } ]
     [ FOR { SCHEMA | DATABASE } database ]
     explainable_statement
 
 # CASE ANALYZE
-{ EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = TREE ]
+{ EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ]
     [ FOR { SCHEMA | DATABASE } database ]
-    explainable_statement
+    analyzable_statement
+
+# CASE ANALYZE_JSON_INTO
+{ EXPLAIN | DESCRIBE | DESC } ANALYZE FORMAT = JSON INTO @user_variable
+    [ FOR { SCHEMA | DATABASE } database ]
+    select_statement
 
 # CASE CONNECTION
 { EXPLAIN | DESCRIBE | DESC }
@@ -27,3 +31,12 @@ DELETE
 INSERT
 REPLACE
 UPDATE
+
+# STATEMENT analyzable_statement
+SELECT
+TABLE
+DELETE
+UPDATE
+
+# STATEMENT select_statement
+SELECT

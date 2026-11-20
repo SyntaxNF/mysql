@@ -7,6 +7,13 @@ REVOKE [ IF EXISTS ]
     FROM account_or_role [, ...]
     [ IGNORE UNKNOWN USER ]
 
+# CASE LIBRARY
+REVOKE [ IF EXISTS ]
+    { ALL [ PRIVILEGES ] | library_privilege [, ...] }
+    ON LIBRARY [ database . ] library
+    FROM account_or_role [, ...]
+    [ IGNORE UNKNOWN USER ]
+
 # CASE ALL
 REVOKE [ IF EXISTS ] ALL [ PRIVILEGES ], GRANT OPTION
     FROM account_or_role [, ...]
@@ -24,6 +31,11 @@ REVOKE [ IF EXISTS ] role [, ...]
 
 # WHERE object_type
 { TABLE | FUNCTION | PROCEDURE }
+
+# ONEOFIS library_privilege
+EXECUTE
+ALTER ROUTINE
+GRANT OPTION
 
 # ONEOFIS privilege_level
 *

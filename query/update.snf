@@ -2,7 +2,7 @@
 
 # CASE SINGLE_TABLE
 [ WITH [ RECURSIVE ] with_query_definition [, ...] ]
-UPDATE [ LOW_PRIORITY ] [ IGNORE ] from_expression
+UPDATE [ LOW_PRIORITY ] [ IGNORE ] update_target
     SET column_assignment [, ...]
     [ WHERE boolean_expression ]
     [ ORDER BY order_by_expression [, ...] ]
@@ -20,9 +20,16 @@ colname = { value_expression | DEFAULT }
 # WHERE order_by_expression
 { colname | col_expression } [ { ASC | DESC } ]
 
-# PARTOFIS from_expression
+# ONEOFIS update_target
+table_reference
+( update_target )
+
+# WHERE table_reference
 table [ PARTITION ( partition [, ...] ) ]
 [ [ AS ] table_alias ] index_hint [...]
+
+# PARTOFIS from_expression
+table_reference
 
 [ LATERAL ] ( query_statement ) [ AS ] table_alias [ ( col_alias [, ...] ) ]
 

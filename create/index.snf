@@ -1,18 +1,39 @@
 # https://dev.mysql.com/doc/refman/9.7/en/create-index.html
 
-CREATE [ { UNIQUE | FULLTEXT | SPATIAL } ] INDEX name
+# CASE NORMAL
+CREATE [ UNIQUE ] INDEX name
     [ USING { BTREE | HASH } ]
     ON table (
         index_column_expression [, ...]
     )
-    [ KEY_BLOCK_SIZE [=] value ]
+    index_options
+    index_ddl_options
+
+# CASE FULLTEXT
+CREATE FULLTEXT INDEX name ON table (
+    index_column_expression [, ...]
+)
     [ WITH PARSER parser ]
-    [ COMMENT 'comment' ]
-    [ { VISIBLE | INVISIBLE } ]
-    [ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]
-    [ SECONDARY_ENGINE_ATTRIBUTE [=] 'secondary_engine_attribute' ]
-    [ ALGORITHM [=] { DEFAULT | INPLACE | COPY } ]
-    [ LOCK [=] { DEFAULT | NONE | SHARED | EXCLUSIVE } ]
+    index_options
+    index_ddl_options
+
+# CASE SPATIAL
+CREATE SPATIAL INDEX name ON table (
+    index_column_expression [, ...]
+)
+    index_options
+    index_ddl_options
 
 # WHERE index_column_expression
 { colname [ ( length ) ] | ( col_expression ) } [ { ASC | DESC } ]
+
+# WHERE index_options
+[ KEY_BLOCK_SIZE [=] value ]
+[ COMMENT 'comment' ]
+[ { VISIBLE | INVISIBLE } ]
+[ ENGINE_ATTRIBUTE [=] 'engine_attribute' ]
+[ SECONDARY_ENGINE_ATTRIBUTE [=] 'secondary_engine_attribute' ]
+
+# WHERE index_ddl_options
+[ ALGORITHM [=] { DEFAULT | INPLACE | COPY } ]
+[ LOCK [=] { DEFAULT | NONE | SHARED | EXCLUSIVE } ]

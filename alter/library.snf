@@ -1,0 +1,5 @@
+# https://dev.mysql.com/doc/refman/9.7/en/alter-library.html
+
+# CASE OPTIONS
+ALTER LIBRARY name
+    COMMENT 'comment'

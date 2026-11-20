@@ -1,11 +1,19 @@
 # https://dev.mysql.com/doc/refman/9.7/en/repeat.html
+# If the ending label is supplied, bind both occurrences to the same label.
 
-[ begin_label : ]
+# CASE UNLABELED
+repeat_statement
+
+# CASE LABELED
+label :
+repeat_statement
+[ label ]
+
+# WHERE repeat_statement
 REPEAT
     statement [; ...] ;
 UNTIL boolean_expression
 END REPEAT
-[ end_label ]
 
 # STATEMENT statement
 SQL

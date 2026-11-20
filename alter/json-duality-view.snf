@@ -1,0 +1,25 @@
+# https://dev.mysql.com/doc/refman/9.7/en/alter-json-duality-view.html
+
+# CASE DEFINITION
+ALTER [ ALGORITHM = { UNDEFINED | MERGE } ]
+    [ DEFINER = user ]
+    [ SQL SECURITY { DEFINER | INVOKER } ]
+    JSON [ RELATIONAL ] DUALITY VIEW name
+    AS SELECT JSON_DUALITY_OBJECT (
+        [ WITH ( table_annotations ) ]
+        json_member_definition [, ...]
+    )
+    FROM table [ [ AS ] table_alias ]
+
+# PARTOFIS table_annotations
+{ INSERT | NO INSERT }
+    [ , { UPDATE | NO UPDATE } ]
+    [ , { DELETE | NO DELETE } ]
+
+{ UPDATE | NO UPDATE }
+    [ , { DELETE | NO DELETE } ]
+
+{ DELETE | NO DELETE }
+
+# WHERE json_member_definition
+'json_key' : value_expression

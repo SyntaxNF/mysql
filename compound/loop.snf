@@ -1,10 +1,18 @@
 # https://dev.mysql.com/doc/refman/9.7/en/loop.html
+# If the ending label is supplied, bind both occurrences to the same label.
 
-[ begin_label : ]
+# CASE UNLABELED
+loop_statement
+
+# CASE LABELED
+label :
+loop_statement
+[ label ]
+
+# WHERE loop_statement
 LOOP
     statement [; ...] ;
 END LOOP
-[ end_label ]
 
 # STATEMENT statement
 SQL

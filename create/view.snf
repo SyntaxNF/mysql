@@ -17,6 +17,15 @@ CREATE [ ALGORITHM = { UNDEFINED | MERGE | TEMPTABLE } ]
     AS query_statement
     [ WITH [ { CASCADED | LOCAL } ] CHECK OPTION ]
 
+# CASE MATERIALIZED
+CREATE [ OR REPLACE ]
+    [ ALGORITHM = { UNDEFINED | MERGE | TEMPTABLE } ]
+    MATERIALIZED
+    [ DEFINER = user ]
+    [ SQL SECURITY { DEFINER | INVOKER } ]
+    VIEW name [ ( colname [, ...] ) ]
+    AS query_statement
+
 # STATEMENT query_statement
 SELECT
 TABLE

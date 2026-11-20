@@ -7,6 +7,12 @@ GRANT { privilege [ ( colname [, ...] ) ] } [, ...]
     [ WITH GRANT OPTION ]
     [ AS account [ WITH ROLE role_context ] ]
 
+# CASE LIBRARY
+GRANT { ALL [ PRIVILEGES ] | library_privilege [, ...] }
+    ON LIBRARY [ database . ] library
+    TO account_or_role [, ...]
+    [ WITH GRANT OPTION ]
+
 # CASE PROXY
 GRANT PROXY ON account_or_role
     TO account_or_role [, ...]
@@ -19,6 +25,11 @@ GRANT role [, ...]
 
 # WHERE object_type
 { TABLE | FUNCTION | PROCEDURE }
+
+# ONEOFIS library_privilege
+EXECUTE
+ALTER ROUTINE
+GRANT OPTION
 
 # ONEOFIS privilege_level
 *

@@ -3,6 +3,10 @@
 # CASE OPTIONS
 ALTER FUNCTION name
     [ COMMENT 'comment' ]
-    [ LANGUAGE SQL ]
+    [ LANGUAGE { SQL | JAVASCRIPT } ]
     [ { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA } ]
     [ SQL SECURITY { DEFINER | INVOKER } ]
+    [ USING ( library_reference [, ...] ) ]
+
+# WHERE library_reference
+[ database . ] library [ [ AS ] library_alias ]
