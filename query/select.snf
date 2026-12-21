@@ -42,6 +42,8 @@ from_expression { LEFT | RIGHT } [ OUTER ] JOIN from_expression join_condition
 
 from_expression NATURAL [ { INNER | { LEFT | RIGHT } [ OUTER ] } ] JOIN from_expression
 
+\{ OJ from_expression \}
+
 # ONEOFIS join_condition
 ON boolean_expression
 USING ( colname [, ...] )

@@ -68,6 +68,17 @@ test('row parentheses survive an empty inner loop, independently of row count', 
     assert.equal(f.render(loop, { count: (_, node) => node === loop ? 2 : 0 }), '( ), ( )');
 });
 
+test('INSERT and REPLACE can supply empty column and value lists for defaults', () => {
+    for (const [verb, entry] of [['INSERT', 'insert'], ['REPLACE', 'replace']]) {
+        const f = fixture(`query/${entry}.snf`), valuesCase = f.block('# CASE VALUES');
+        assert.equal(f.render(valuesCase, {
+            values: { table: 't' },
+            include: node => /^\[\s+(?:INTO\s|\(\s+colname\b)/.test(node.raw),
+            count: member => member === 'row_expression' ? 1 : 0,
+        }), `${verb} INTO t ( ) VALUES ( )`);
+    }
+});
+
 test('whole USING clause can disappear, and two arguments keep both @ prefixes', () => {
     const f = fixture('other/execute.snf');
     const top = document('other/execute.snf').entries[0].ast;
@@ -122,6 +133,36 @@ test('table functions remain free inputs without explicit LATERAL or column alia
         const candidate = f.definitions.get('from_expression').find(node => node.content.trim().startsWith('table_function_expression'));
         assert.ok(candidate);
         assert.equal(f.render(candidate, { values: { table_function_expression: "JSON_TABLE(doc, '$[*]' COLUMNS (v INT PATH '$'))", function_alias: 'j' } }), "JSON_TABLE(doc, '$[*]' COLUMNS (v INT PATH '$')) j");
+    }
+});
+
+test('ODBC join escapes emit literal braces in SELECT and multi-table UPDATE/DELETE', () => {
+    const join = 't LEFT JOIN u ON t.id = u.id';
+    for (const file of ['select', 'update', 'delete']) {
+        const f = fixture(`query/${file}.snf`);
+        const candidate = f.definitions.get('from_expression').find(node => node.children?.some(child => child.content === 'OJ'));
+        assert.ok(candidate);
+        assert.equal(f.render(candidate, { values: { from_expression: join } }), `{ OJ ${join} }`);
+    }
+});
+
+test('SHOW PROFILE can omit the type list independently of FOR QUERY', () => {
+    const f = fixture('other/show.snf'), profile = f.block('# CASE PROFILE');
+    assert.equal(f.render(profile, { count: () => 0 }), 'SHOW PROFILE');
+    assert.equal(f.render(profile, {
+        include: node => /\bFOR QUERY\b/.test(node.raw), values: { number: '2' }, count: () => 0,
+    }), 'SHOW PROFILE FOR QUERY 2');
+    assert.equal(f.render(profile, { values: { profile_type: 'CPU' } }), 'SHOW PROFILE CPU');
+});
+
+test('JSON duality view definitions expose an optional trailing check option', () => {
+    for (const [file, cases] of [['create', ['NORMAL', 'IF_NOT_EXISTS']], ['alter', ['DEFINITION']]]) {
+        const f = fixture(`${file}/json-duality-view.snf`);
+        for (const name of cases) {
+            const branch = f.block(`# CASE ${name}`);
+            assert.doesNotMatch(f.render(branch), /CHECK OPTION$/);
+            assert.match(f.render(branch, { include: node => /\bCHECK OPTION\b/.test(node.raw) }), /WITH CHECK OPTION$/);
+        }
     }
 });
 

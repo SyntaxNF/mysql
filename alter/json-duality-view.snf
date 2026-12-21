@@ -10,6 +10,7 @@ ALTER [ ALGORITHM = { UNDEFINED | MERGE } ]
         json_member_definition [, ...]
     )
     FROM table [ [ AS ] table_alias ]
+    [ WITH [ { CASCADED | LOCAL } ] CHECK OPTION ]
 
 # PARTOFIS table_annotations
 { INSERT | NO INSERT }
